@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CEE — Bâtiments Tertiaires</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:#F1EFE8;color:#2C2C2A;font-size:13px;padding:12px}
+.top-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:10px}
+.stat-card{background:#fff;border-radius:8px;border:0.5px solid #D3D1C7;padding:10px}
+.stat-card.success{border-color:#1D9E75}
+.stat-lbl{font-size:10px;color:#888780;margin-bottom:3px}
+.stat-val{font-size:17px;font-weight:500}
+.stat-val.green{color:#0F6E56}
+.main{display:grid;grid-template-columns:148px 1fr 285px;gap:10px;align-items:start}
+.section-title{font-size:10px;font-weight:500;color:#888780;text-transform:uppercase;letter-spacing:0.05em;margin-bottom:7px}
+.partner{display:flex;align-items:center;gap:7px;padding:6px 8px;margin-bottom:4px;border-radius:7px;border:0.5px solid #D3D1C7;background:#F1EFE8}
+.partner-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0}
+.partner-name{font-size:11px;font-weight:500}
+.center-card{background:#fff;border:0.5px solid #D3D1C7;border-radius:10px;padding:13px}
+.center-top{text-align:center;margin-bottom:10px;padding-bottom:10px;border-bottom:0.5px solid #D3D1C7}
+.center-top-lbl{font-size:10px;color:#888780;margin-bottom:3px}
+.center-top-val{font-size:19px;font-weight:500}
+.kpi-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:9px}
+.kpi{background:#F1EFE8;border-radius:7px;padding:8px;text-align:center}
+.kpi-lbl{font-size:10px;color:#888780;margin-bottom:2px}
+.kpi-val{font-size:14px;font-weight:500;color:#0F6E56}
+.envelope-box{background:#E6F1FB;border:0.5px solid #378ADD;border-radius:8px;padding:13px;text-align:center;margin-bottom:7px}
+.envelope-lbl{font-size:10px;color:#185FA5;font-weight:500;margin-bottom:4px}
+.envelope-val{font-size:26px;font-weight:500;color:#185FA5}
+.italic-note{font-size:9px;color:#888780;font-style:italic;text-align:center}
+.accomp-title{font-size:10px;font-weight:500;color:#888780;margin:10px 0 6px;padding-top:10px;border-top:0.5px solid #D3D1C7}
+.steps{display:flex;gap:2px;align-items:stretch}
+.step{flex:1;background:#F1EFE8;border-radius:7px;padding:6px 3px;text-align:center}
+.step.ours{background:#E6F1FB;border:0.5px solid #378ADD}
+.step-t{font-size:9px;font-weight:500}
+.step.ours .step-t{color:#185FA5}
+.step-s{font-size:9px;color:#888780}
+.step.ours .step-s{color:#185FA5}
+.sep{display:flex;align-items:center;color:#888780;font-size:11px;padding:0 1px}
+.notre-role{margin-top:6px;padding:6px 9px;background:#E6F1FB;border-radius:7px;font-size:9px;color:#185FA5}
+.right-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px}
+.btns{display:flex;gap:4px}
+.btn{font-size:9px;padding:3px 7px;border-radius:4px;border:0.5px solid #D3D1C7;background:#F1EFE8;cursor:pointer;color:#888780}
+.btn:hover{background:#D3D1C7}
+.fiche-list{max-height:490px;overflow-y:auto;padding-right:3px}
+.cat-hdr{display:flex;align-items:center;gap:5px;padding:5px 0 3px;margin-top:5px;border-bottom:1px solid #D3D1C7}
+.cat-badge{font-size:9px;font-weight:500;padding:1px 5px;border-radius:3px}
+.cat-lbl{font-size:10px;color:#888780}
+.cat-cnt{margin-left:auto;font-size:9px;color:#888780}
+.fiche-row{display:flex;align-items:center;gap:5px;padding:3px 0;border-bottom:0.5px solid #D3D1C7;cursor:pointer}
+.fiche-row:hover{background:#F1EFE8}
+.fiche-row input{flex-shrink:0;cursor:pointer;accent-color:#028090}
+.fiche-badge{font-size:9px;font-weight:500;padding:1px 4px;border-radius:3px;white-space:nowrap;flex-shrink:0}
+.fiche-name{font-size:10px;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.fiche-cee{font-size:9px;color:#888780;white-space:nowrap}
+::-webkit-scrollbar{width:4px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:#D3D1C7;border-radius:2px}
+</style>
+</head>
+<body>
+
+<div class="top-grid">
+  <div class="stat-card"><div class="stat-lbl">Électricité</div><div class="stat-val">28 508 MWh</div></div>
+  <div class="stat-card"><div class="stat-lbl">Gaz</div><div class="stat-val">3 369 MWh</div></div>
+  <div class="stat-card"><div class="stat-lbl">Total portefeuille</div><div class="stat-val">31 877 MWh</div></div>
+  <div class="stat-card success"><div class="stat-lbl" style="color:#0F6E56">Prix CEE</div><div class="stat-val green">~11 €/MWh c.</div></div>
+</div>
+
+<div class="main">
+
+  <div>
+    <div class="section-title">Partenaires obligés</div>
+    <div id="pl"></div>
+  </div>
+
+  <div class="center-card">
+    <div class="center-top">
+      <div class="center-top-lbl">Bâtiments tertiaires — portefeuille global</div>
+      <div class="center-top-val">31 877 MWh/an</div>
+    </div>
+    <div class="kpi-grid">
+      <div class="kpi"><div class="kpi-lbl">Fiches sélectionnées</div><div class="kpi-val" id="nb-fiches" style="color:#2C2C2A">0 / 0</div></div>
+      <div class="kpi"><div class="kpi-lbl">CEE estimés</div><div class="kpi-val" id="cee-mwh">0 MWh c.</div></div>
+    </div>
+    <div class="envelope-box">
+      <div class="envelope-lbl">Enveloppe travaux client</div>
+      <div class="envelope-val" id="envelope">0 €</div>
+    </div>
+    <div class="italic-note">100 % des CEE reversés en enveloppe travaux — estimation indicative</div>
+
+    <div class="accomp-title">Notre accompagnement</div>
+    <div class="steps">
+      <div class="step"><div class="step-t">Audit</div><div class="step-s">Énergie</div></div>
+      <div class="sep">›</div>
+      <div class="step ours"><div class="step-t">Fiches CEE</div><div class="step-s">Éligibilité</div></div>
+      <div class="sep">›</div>
+      <div class="step ours"><div class="step-t">Dépôt EMMY</div><div class="step-s">PNCEE</div></div>
+      <div class="sep">›</div>
+      <div class="step ours"><div class="step-t">Obligé</div><div class="step-s">Validation</div></div>
+      <div class="sep">›</div>
+      <div class="step"><div class="step-t">Travaux</div><div class="step-s">Économies</div></div>
+    </div>
+    <div class="notre-role"><strong>Notre rôle</strong> — Identifier les fiches éligibles, monter les dossiers et les déposer sur EMMY (PNCEE) pour validation par le partenaire obligé.</div>
+  </div>
+
+  <div>
+    <div class="right-header">
+      <div class="section-title" style="margin-bottom:0">Fiches BAT éligibles</div>
+      <div class="btns">
+        <button class="btn" onclick="checkAll(true)">Tout cocher</button>
+        <button class="btn" onclick="checkAll(false)">Tout décocher</button>
+      </div>
+    </div>
+    <div class="fiche-list" id="fl"></div>
+  </div>
+
+</div>
+
+<script>
+const PRICE=11;
+const partners=[
+  {name:'Total Energies',dot:'#185FA5'},
+  {name:'EBS Energies',dot:'#0F6E56'},
+  {name:'Butagaz',dot:'#E8593C'},
+  {name:'Esso',dot:'#C41A1A'},
+  {name:'Drapo',dot:'#534AB7'},
+  {name:'Premium Energie',dot:'#BA7517'},
+];
+const fiches=[
+  {code:'BAT-EN-101',name:'Isolation combles / toitures',cat:'EN',cee:4800},
+  {code:'BAT-EN-102',name:'Isolation toitures terrasses',cat:'EN',cee:5500},
+  {code:'BAT-EN-103',name:'Isolation des murs',cat:'EN',cee:6200},
+  {code:'BAT-EN-104',name:'Isolation murs en sandwich',cat:'EN',cee:3800},
+  {code:'BAT-EN-105',name:'Isolation façades sandwich',cat:'EN',cee:3200},
+  {code:'BAT-EN-106',name:'Isolation planchers bas',cat:'EN',cee:2800},
+  {code:'BAT-EN-107',name:'Fenêtres / vitrages isolants',cat:'EN',cee:2400},
+  {code:'BAT-EN-108',name:'Fermetures isolantes',cat:'EN',cee:1600},
+  {code:'BAT-EN-109',name:'Isolation réseau hydraulique',cat:'EN',cee:1400},
+  {code:'BAT-EN-110',name:'Isolation points singuliers réseau',cat:'EN',cee:1200},
+  {code:'BAT-EN-111',name:'Calorifugeage vapeur/condensats',cat:'EN',cee:980},
+  {code:'BAT-TH-102',name:'Chaudière collective haute performance',cat:'TH',cee:3200},
+  {code:'BAT-TH-104',name:'Isolation réseau chaleur/froid',cat:'TH',cee:1800},
+  {code:'BAT-TH-106',name:'Chaudière individuelle haute performance',cat:'TH',cee:1200},
+  {code:'BAT-TH-107',name:'VMC simple flux hygro',cat:'TH',cee:2100},
+  {code:'BAT-TH-108',name:'VMC double flux collectif',cat:'TH',cee:3600},
+  {code:'BAT-TH-110',name:'Climatisation gainable haute efficacité',cat:'TH',cee:2400},
+  {code:'BAT-TH-112',name:'Programmateur horaire de chauffage',cat:'TH',cee:1900},
+  {code:'BAT-TH-113',name:'PAC collective chauffage',cat:'TH',cee:4200},
+  {code:'BAT-TH-114',name:'PAC individuelle chauffage',cat:'TH',cee:2600},
+  {code:'BAT-TH-116',name:'GTB / GTC bâtiment tertiaire',cat:'TH',cee:25000},
+  {code:'BAT-TH-117',name:'Robinets thermostatiques',cat:'TH',cee:1100},
+  {code:'BAT-TH-118',name:'Calorifugeage réseau vapeur',cat:'TH',cee:890},
+  {code:'BAT-TH-119',name:'Optimiseur de chauffage',cat:'TH',cee:1650},
+  {code:'BAT-TH-120',name:'Récupération chaleur air comprimé',cat:'TH',cee:760},
+  {code:'BAT-TH-121',name:'Remplacement soupapes vapeur',cat:'TH',cee:640},
+  {code:'BAT-TH-122',name:'Purgeurs de vapeur haute performance',cat:'TH',cee:580},
+  {code:'BAT-TH-123',name:'Relance chauffage inoccupation',cat:'TH',cee:1400},
+  {code:'BAT-TH-124',name:'Comptage énergie thermique',cat:'TH',cee:820},
+  {code:'BAT-TH-125',name:'Système de management énergie (SME)',cat:'TH',cee:3500},
+  {code:'BAT-TH-127',name:'VMC double flux individuel',cat:'TH',cee:8200},
+  {code:'BAT-TH-128',name:'Pompe haute efficacité énergétique',cat:'TH',cee:1350},
+  {code:'BAT-TH-129',name:'Isolation réseau froid',cat:'TH',cee:960},
+  {code:'BAT-TH-130',name:'Récupération chaleur eau froide',cat:'TH',cee:740},
+  {code:'BAT-TH-131',name:'Optimiseur démarrage moteur',cat:'TH',cee:620},
+  {code:'BAT-TH-132',name:'Production frigorifique haute performance',cat:'TH',cee:2900},
+  {code:'BAT-TH-135',name:'Échangeur à plaques',cat:'TH',cee:1050},
+  {code:'BAT-TH-136',name:'PAC air/eau',cat:'TH',cee:3100},
+  {code:'BAT-TH-137',name:'Robinets thermostatiques tête électronique',cat:'TH',cee:1280},
+  {code:'BAT-TH-138',name:'Plancher réversible PAC',cat:'TH',cee:2200},
+  {code:'BAT-TH-139',name:'Isolation équipements CVC',cat:'TH',cee:780},
+  {code:'BAT-TH-140',name:'Chauffe-eau thermodynamique',cat:'TH',cee:1700},
+  {code:'BAT-TH-141',name:'Équilibrage réseau hydraulique',cat:'TH',cee:1100},
+  {code:'BAT-TH-143',name:'Fenêtres de toit isolantes',cat:'TH',cee:890},
+  {code:'BAT-TH-145',name:'Isolation dalle sur terre-plein',cat:'TH',cee:1350},
+  {code:'BAT-TH-148',name:'Détecteur CO2 / pilotage ventilation',cat:'TH',cee:1600},
+  {code:'BAT-EQ-117',name:'Détecteur présence éclairage',cat:'EQ',cee:3800},
+  {code:'BAT-EQ-120',name:'Récupération chaleur groupe frigorifique',cat:'EQ',cee:2200},
+  {code:'BAT-EQ-121',name:'PAC air/air',cat:'EQ',cee:2900},
+  {code:'BAT-EQ-122',name:'Luminaires LED parkings',cat:'EQ',cee:18500},
+  {code:'BAT-EQ-123',name:'Récupération chaleur condenseur',cat:'EQ',cee:1950},
+  {code:'BAT-EQ-124',name:'Réducteur de puissance éclairage',cat:'EQ',cee:2800},
+  {code:'BAT-EQ-125',name:'Éclairage LED tertiaire / industrie',cat:'EQ',cee:42000},
+  {code:'BAT-EQ-127',name:'Variateur de vitesse sur moteur',cat:'EQ',cee:5600},
+  {code:'BAT-EQ-128',name:'Ventilateur haute efficacité',cat:'EQ',cee:3100},
+  {code:'BAT-EQ-129',name:'Optimiseur énergie réseau distribution',cat:'EQ',cee:2100},
+  {code:'BAT-EQ-130',name:'Récupération chaleur condenseur eau/eau',cat:'EQ',cee:1750},
+  {code:'BAT-EQ-131',name:'Moteur haute efficacité IE3/IE4',cat:'EQ',cee:3400},
+  {code:'BAT-EQ-132',name:'Automatisation contrôle commande',cat:'EQ',cee:4800},
+  {code:'BAT-EQ-133',name:'Luminaires LED tertiaire (haute intensité)',cat:'EQ',cee:79821},
+];
+const catStyle={
+  EN:{bg:'#FAEEDA',fg:'#854F0B',label:'Enveloppe'},
+  TH:{bg:'#E1F5EE',fg:'#085041',label:'Thermique'},
+  EQ:{bg:'#EEEDFE',fg:'#3C3489',label:'Équipements'},
+};
+const checked=new Set(fiches.map(f=>f.code));
+
+const pl=document.getElementById('pl');
+partners.forEach(p=>{
+  const d=document.createElement('div');
+  d.className='partner';
+  d.innerHTML=`<span class="partner-dot" style="background:${p.dot}"></span><span class="partner-name">${p.name}</span>`;
+  pl.appendChild(d);
+});
+
+const fl=document.getElementById('fl');
+['EN','TH','EQ'].forEach(cat=>{
+  const hdr=document.createElement('div');
+  hdr.className='cat-hdr';
+  hdr.innerHTML=`<span class="cat-badge" style="background:${catStyle[cat].bg};color:${catStyle[cat].fg}">BAT-${cat}</span><span class="cat-lbl">${catStyle[cat].label}</span><span class="cat-cnt" id="cnt-${cat}"></span>`;
+  fl.appendChild(hdr);
+  fiches.filter(f=>f.cat===cat).forEach(f=>{
+    const row=document.createElement('label');
+    row.className='fiche-row';
+    const cb=document.createElement('input');
+    cb.type='checkbox';cb.checked=true;cb.dataset.code=f.code;
+    cb.addEventListener('change',()=>{cb.checked?checked.add(f.code):checked.delete(f.code);upd();});
+    const b=document.createElement('span');
+    b.className='fiche-badge';
+    b.style.cssText=`background:${catStyle[f.cat].bg};color:${catStyle[f.cat].fg}`;
+    b.textContent=f.code;
+    const nm=document.createElement('span');
+    nm.className='fiche-name';nm.textContent=f.name;
+    const vl=document.createElement('span');
+    vl.className='fiche-cee';vl.textContent=f.cee.toLocaleString('fr-FR');
+    row.appendChild(cb);row.appendChild(b);row.appendChild(nm);row.appendChild(vl);
+    fl.appendChild(row);
+  });
+});
+
+function checkAll(v){
+  document.querySelectorAll('#fl input').forEach(cb=>{
+    cb.checked=v;v?checked.add(cb.dataset.code):checked.delete(cb.dataset.code);
+  });upd();
+}
+
+function upd(){
+  let total=0;
+  ['EN','TH','EQ'].forEach(cat=>{
+    let sub=0,n=0,items=fiches.filter(f=>f.cat===cat);
+    items.forEach(f=>{if(checked.has(f.code)){total+=f.cee;sub+=f.cee;n++;}});
+    document.getElementById('cnt-'+cat).textContent=n+'/'+items.length+' — '+sub.toLocaleString('fr-FR')+' MWh c.';
+  });
+  const v=Math.round(total*PRICE);
+  document.getElementById('cee-mwh').textContent=total.toLocaleString('fr-FR')+' MWh c.';
+  document.getElementById('envelope').textContent=v.toLocaleString('fr-FR')+' €';
+  document.getElementById('nb-fiches').textContent=checked.size+' / '+fiches.length;
+}
+upd();
+</script>
+</body>
+</html>
